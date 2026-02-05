@@ -56,6 +56,9 @@
                 case 'create-post':
                     include_once plugin_dir_path( __FILE__ ) . 'pages/create-post.php';
                     break;
+                case 'tags':
+                    include_once plugin_dir_path( __FILE__ ) . 'pages/tags.php';
+                    break;
                 case 'automation':
                     include_once plugin_dir_path( __FILE__ ) . 'pages/automation.php';
                     break;

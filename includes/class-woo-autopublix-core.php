@@ -21,6 +21,7 @@ class Woo_Autopublix_Core {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-analytics-manager.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-subscription-manager.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-settings-manager.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-tag-manager.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-i18n.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-loader.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-icons.php';
@@ -43,15 +44,26 @@ class Woo_Autopublix_Core {
         
         // AJAX Hooks
         $this->loader->add_action( 'wp_ajax_woo_autopublix_create_post', $plugin_admin, 'ajax_create_post' );
-        		$this->loader->add_action( 'wp_ajax_woo_autopublix_delete_post', $plugin_admin, 'ajax_delete_post' );
+        $this->loader->add_action( 'wp_ajax_woo_autopublix_delete_post', $plugin_admin, 'ajax_delete_post' );
 
 		// Automation AJAX
 		$this->loader->add_action( 'wp_ajax_woo_autopublix_create_automation', $plugin_admin, 'ajax_create_automation' );
 		$this->loader->add_action( 'wp_ajax_woo_autopublix_delete_automation', $plugin_admin, 'ajax_delete_automation' );
+		$this->loader->add_action( 'wp_ajax_woo_autopublix_update_automation_status', $plugin_admin, 'ajax_update_automation_status' );
 
 		// Settings AJAX
 		$this->loader->add_action( 'wp_ajax_woo_autopublix_update_profile', $plugin_admin, 'ajax_update_profile' );
 		$this->loader->add_action( 'wp_ajax_woo_autopublix_update_business', $plugin_admin, 'ajax_update_business' );
+		$this->loader->add_action( 'wp_ajax_woo_autopublix_update_timezone', $plugin_admin, 'ajax_update_timezone' );
+
+		// Tags AJAX
+		$this->loader->add_action( 'wp_ajax_get_tags', $plugin_admin, 'ajax_get_tags' );
+		$this->loader->add_action( 'wp_ajax_create_tag', $plugin_admin, 'ajax_create_tag' );
+		$this->loader->add_action( 'wp_ajax_update_tag', $plugin_admin, 'ajax_update_tag' );
+		$this->loader->add_action( 'wp_ajax_delete_tag', $plugin_admin, 'ajax_delete_tag' );
+
+		// Dashboard AJAX
+		$this->loader->add_action( 'wp_ajax_get_dashboard_stats', $plugin_admin, 'ajax_get_dashboard_stats' );
 		
 		// Analytics/Data AJAX (if needed for client-side fetch, though we might use direct PHP in templates)
 		// $this->loader->add_action( 'wp_ajax_woo_autopublix_get_analytics', $plugin_admin, 'ajax_get_analytics' );

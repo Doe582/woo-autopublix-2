@@ -40,11 +40,18 @@ class Woo_Autopublix_Settings_Manager {
 			'linkedin'  => array( 'connected' => false ),
 		);
 
+		$store_connections = get_user_meta( $user_id, '_woo_autopublix_store_connections', true ) ?: array(
+			'woocommerce' => array( 'connected' => false ),
+			'shopify'     => array( 'connected' => false ),
+			'amazon'      => array( 'connected' => false ),
+		);
+
 		return array(
-			'profile'     => $profile,
-			'business'    => $business,
-			'connections' => $connections,
-			'timezone'    => get_option( 'timezone_string' ) ?: 'UTC',
+			'profile'           => $profile,
+			'business'          => $business,
+			'connections'       => $connections,
+			'store_connections' => $store_connections,
+			'timezone'          => get_option( 'timezone_string' ) ?: 'UTC',
 		);
 	}
 
@@ -104,5 +111,15 @@ class Woo_Autopublix_Settings_Manager {
 	public function get_social_connections( $user_id ) {
 		$settings = $this->get_user_settings( $user_id );
 		return $settings['connections'];
+	}
+
+	/**
+	 * Update timezone.
+	 */
+	public function update_timezone( $user_id, $data ) {
+		if ( isset( $data['timezone'] ) ) {
+			update_option( 'timezone_string', sanitize_text_field( $data['timezone'] ) );
+		}
+		return true;
 	}
 }

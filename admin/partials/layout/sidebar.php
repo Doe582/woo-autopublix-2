@@ -8,7 +8,7 @@ $current_page = isset($_GET['subpage']) ? sanitize_text_field($_GET['subpage']) 
 <aside class="ap-sidebar">
     <!-- Logo Section -->
     <div class="ap-sidebar-logo">
-        <a href="<?php echo admin_url('admin.php?page=woo-autopublix'); ?>" class="ap-logo-container" style="display: block; width: 178px; height: 33px;">
+        <a href="<?php echo admin_url('admin.php?page=woo-autopublix'); ?>" class="ap-logo-container" style="display: flex; align-items: center; width: 140px; height: 33px; overflow: hidden;">
             <?php echo Woo_Autopublix_Icons::get('brand_logo', 'ap-logo-svg'); ?>
         </a>
     </div>
@@ -29,23 +29,23 @@ $current_page = isset($_GET['subpage']) ? sanitize_text_field($_GET['subpage']) 
                 <!-- Posts & Tags -->
                 <li>
                     <a href="<?php echo admin_url('admin.php?page=woo-autopublix&subpage=posts'); ?>" 
-                       class="ap-menu-item <?php echo ($current_page === 'posts' || $current_page === 'create-post') ? 'active' : ''; ?>">
+                       class="ap-menu-item <?php echo ($current_page === 'posts' || $current_page === 'create-post' || $current_page === 'tags') ? 'active' : ''; ?>">
                         <?php echo Woo_Autopublix_Icons::get('post'); ?>
-                        <span>Posts</span>
+                        <span>Post</span>
                     </a>
                     <!-- Sub-menu restoration -->
-                    <?php if ($current_page === 'posts' || $current_page === 'create-post'): ?>
+                    <?php if ($current_page === 'posts' || $current_page === 'create-post' || $current_page === 'tags'): ?>
                     <ul class="ap-sidebar-sub-menu">
                         <li>
                             <a href="<?php echo admin_url('admin.php?page=woo-autopublix&subpage=posts'); ?>" 
                                class="ap-sub-menu-item <?php echo $current_page === 'posts' ? 'active' : ''; ?>">
-                                All Posts
+                                All Post
                             </a>
                         </li>
                         <li>
-                            <a href="<?php echo admin_url('admin.php?page=woo-autopublix&subpage=create-post'); ?>" 
-                               class="ap-sub-menu-item <?php echo $current_page === 'create-post' ? 'active' : ''; ?>">
-                                Create New
+                            <a href="<?php echo admin_url('admin.php?page=woo-autopublix&subpage=tags'); ?>" 
+                               class="ap-sub-menu-item <?php echo $current_page === 'tags' ? 'active' : ''; ?>">
+                                Tag
                             </a>
                         </li>
                     </ul>
@@ -84,7 +84,7 @@ $current_page = isset($_GET['subpage']) ? sanitize_text_field($_GET['subpage']) 
                     <a href="<?php echo admin_url('admin.php?page=woo-autopublix&subpage=settings'); ?>" 
                        class="ap-menu-item <?php echo $current_page === 'settings' ? 'active' : ''; ?>">
                         <?php echo Woo_Autopublix_Icons::get('settings'); ?>
-                        <span>Settings</span>
+                        <span>Setting</span>
                     </a>
                 </li>
             </ul>
@@ -96,7 +96,7 @@ $current_page = isset($_GET['subpage']) ? sanitize_text_field($_GET['subpage']) 
         <div style="background: #f8fafc; border: 1px solid var(--ap-border); border-radius: var(--ap-radius); padding: 1.25rem;">
             <p style="font-size: 0.875rem; font-weight: 600; color: var(--ap-text-main); margin-bottom: 0.25rem;">Upgrade to Pro</p>
             <p style="font-size: 0.75rem; color: var(--ap-text-muted); margin-bottom: 1rem;">Unlock advanced AI and team features.</p>
-            <a href="#" class="ap-btn ap-btn-primary" style="width: 100%;">Upgrade Now</a>
+            <a href="#" class="ap-btn ap-btn-primary" style="width: 82%;">Upgrade Now</a>
         </div>
     </div>
 </aside>

@@ -123,6 +123,21 @@ class Woo_Autopublix_Automation_Manager {
 	}
 
 	/**
+	 * Update an existing automation.
+	 */
+	public function update_automation( $id, $data ) {
+		global $wpdb;
+
+		$data['updated_at'] = current_time( 'mysql' );
+		
+		return $wpdb->update(
+			$this->table_name,
+			$data,
+			array( 'id' => $id )
+		);
+	}
+
+	/**
 	 * Delete an automation.
 	 *
 	 * @since    1.0.0

@@ -1,44 +1,110 @@
 :root {
-    /* Color Palette - Autopublix Web 1:1 */
-    --ap-primary: #8E33FF;
-    --ap-primary-foreground: #ffffff;
-    --ap-secondary: #f1f5f9;
-    --ap-secondary-foreground: #0f172a;
-    --ap-accent: #7c3aed;
-    --ap-accent-foreground: #ffffff;
-
-    --ap-bg-body: #f8fafc;
-    --ap-bg-overlay: rgba(245, 243, 255, 0.5);
-    /* Purple tint */
+    /* Color Palette - Autopublix Web 1:1 (Directly from globals.css HSL values) */
+    --ap-background: 210 40% 98%;
+    --ap-foreground: 210 24% 15%;
+    --ap-card: 0 0% 100%;
+    --ap-card-foreground: 222.2 84% 4.9%;
+    --ap-popover: 0 0% 100%;
+    --ap-popover-foreground: 222.2 84% 4.9%;
+    --ap-primary: 201 96% 32%;
+    --ap-primary-foreground: 210 40% 98%;
+    --ap-secondary: 210 40% 96.1%;
+    --ap-secondary-foreground: 222.2 47.4% 11.2%;
+    --ap-muted: 210 40% 96.1%;
+    --ap-muted-foreground: 208 13% 45%;
+    --ap-accent: 262 83% 58%;
+    --ap-accent-foreground: 210 40% 98%;
+    --ap-destructive: 0 84.2% 60.2%;
+    --ap-destructive-foreground: 210 40% 98%;
+    --ap-border: 214.3 31.8% 91.4%;
+    --ap-input: 210 13% 62% / 0.2;
+    --ap-ring: 201 96% 32%;
+    --ap-radius: 0.75rem;
+    --ap-sidebar-width: 260px;
+    --ap-header-height: 64px;
     --ap-bg-sidebar: #ffffff;
     --ap-bg-card: #ffffff;
 
-    --ap-text-main: #0f172a;
-    --ap-text-secondary: #475569;
-    --ap-text-muted: #64748b;
-
-    --ap-border: #e2e8f0;
-    --ap-input: #e2e8f0;
-    --ap-ring: #0f172a;
+    /* Legacy Mappings for compatibility */
+    --ap-bg-body: hsl(var(--ap-background));
+    --ap-bg-overlay: rgba(238, 244, 252, 0.5);
+    --ap-text-main: hsl(var(--ap-foreground));
+    --ap-text-secondary: hsl(var(--ap-muted-foreground));
+    --ap-text-muted: hsl(208 13% 45% / 0.8);
 
     /* Gradients from React tailwind.config.ts */
-    --ap-grad-purple: linear-gradient(135deg, #d29eff 0%, #EFD6FF 100%);
-    --ap-grad-amber: linear-gradient(135deg, #FFE18F 0%, #FFEEBC 100%);
-    --ap-grad-emerald: linear-gradient(135deg, #75d7a2 0%, #b6f8d4 100%);
-    --ap-grad-red: linear-gradient(135.12deg, #ff9984 0%, #ffd4cb 97.11%);
+    --ap-grad-soft-purple: linear-gradient(135deg, #d29eff 0%, #EFD6FF 100%);
+    --ap-grad-soft-amber: linear-gradient(135deg, #FFE18F 0%, #FFEEBC 100%);
+    --ap-grad-soft-emerald: linear-gradient(135deg, #75d7a2 0%, #b6f8d4 100%);
+    --ap-grad-soft-red: linear-gradient(135.12deg, #ff9984 0%, #ffd4cb 97.11%);
     --ap-grad-primary: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    --ap-grad-purple-dark: linear-gradient(96.67deg, #7c3aed 7.82%, #581c87 86.4%);
 
     /* Shadows from React tailwind.config.ts */
     --ap-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --ap-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     --ap-shadow-purple: 0px 4px 6px -1px rgba(139, 92, 246, 0.1), 0px 2px 4px -1px rgba(139, 92, 246, 0.06);
+    --ap-shadow-header: 0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.06);
+}
 
-    --ap-radius: 12px;
-    --ap-radius-md: 10px;
-    --ap-radius-sm: 8px;
+/* Dark Mode Theme Variables */
+.dark {
+    --ap-background: 222.2 84% 4.9%;
+    --ap-foreground: 210 40% 98%;
+    --ap-card: 222.2 84% 4.9%;
+    --ap-card-foreground: 210 40% 98%;
+    --ap-popover: 222.2 84% 4.9%;
+    --ap-popover-foreground: 210 40% 98%;
+    --ap-primary: 201 96% 32%;
+    --ap-primary-foreground: 222.2 47.4% 11.2%;
+    --ap-secondary: 217.2 32.6% 17.5%;
+    --ap-secondary-foreground: 210 40% 98%;
+    --ap-muted: 217.2 32.6% 17.5%;
+    --ap-muted-foreground: 215 20.2% 65.1%;
+    --ap-accent: 262 83% 58%;
+    --ap-accent-foreground: 210 40% 98%;
+    --ap-destructive: 0 62.8% 30.6%;
+    --ap-destructive-foreground: 210 40% 98%;
+    --ap-border: 217.2 32.6% 17.5%;
+    --ap-input: 210 13% 62% / 0.2;
+    --ap-ring: 224.3 76.3% 48%;
+    --ap-bg-sidebar: #1e293b;
+    --ap-bg-card: #1e293b;
+    --ap-bg-body: #0f172a;
+    --ap-bg-overlay: rgba(15, 23, 42, 0.3);
+    --ap-text-main: #f8fafc;
+    --ap-text-secondary: #cbd5e1;
+    --ap-text-muted: rgba(203, 213, 225, 0.8);
+}
 
-    --ap-sidebar-width: 280px;
-    --ap-header-height: 64px;
+.ap-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ap-icon-box-purple {
+    background: var(--ap-grad-soft-purple);
+    color: #8E33FF;
+}
+
+.ap-icon-box-emerald {
+    background: var(--ap-grad-soft-emerald);
+    color: #10b981;
+}
+
+.ap-icon-box-red {
+    background: var(--ap-grad-soft-red);
+    color: #ef4444;
+}
+
+.ap-icon-box-blue {
+    background: var(--ap-grad-soft-blue);
+    color: #3b82f6;
 }
 
 /* Base Wrapper & High Specificity */
@@ -170,7 +236,8 @@
 }
 
 #wpbody .ap-page-container {
-    padding: 1.5rem 2rem !important;
+    padding: 1rem 1.5rem !important;
+    background: var(--ap-bg-overlay) !important;
 }
 
 /* Optimized Grid System */
@@ -221,7 +288,7 @@
 
 #wpbody .ap-card-header {
     padding: 0 0 1rem 0 !important;
-    display: flex !important;
+    /* display: flex !important; */
     justify-content: space-between !important;
     align-items: flex-start !important;
 }
@@ -236,27 +303,38 @@
 /* Premium Stat Cards with Gradients */
 #wpbody .ap-stat-card {
     position: relative !important;
-    padding: 1.25rem !important;
+    padding: 1rem !important;
     border-radius: var(--ap-radius) !important;
     border: none !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
     overflow: hidden !important;
-    min-height: 110px !important;
-    transition: transform 0.2s ease !important;
+    min-height: 90px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 #wpbody .ap-stat-card:hover {
     transform: translateY(-4px) !important;
 }
 
-#wpbody .ap-stat-card::before {
-    content: '' !important;
+.ap-dots-bg {
     position: absolute !important;
     inset: 0 !important;
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='2' fill='%23000' fill-opacity='0.05'/%3E%3C/svg%3E") !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-image: url('../images/dots.svg') !important;
+    background-size: 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
     opacity: 0.4 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+.ap-stat-card>*:not(.ap-dots-bg) {
+    position: relative !important;
+    z-index: 1 !important;
 }
 
 #wpbody .ap-stat-label {
@@ -273,22 +351,22 @@
 }
 
 #wpbody .ap-stat-bg-purple {
-    background: var(--ap-grad-purple) !important;
+    background: var(--ap-grad-soft-purple) !important;
     color: #4c1d95 !important;
 }
 
 #wpbody .ap-stat-bg-amber {
-    background: var(--ap-grad-amber) !important;
+    background: var(--ap-grad-soft-amber) !important;
     color: #78350f !important;
 }
 
 #wpbody .ap-stat-bg-emerald {
-    background: var(--ap-grad-emerald) !important;
+    background: var(--ap-grad-soft-emerald) !important;
     color: #064e3b !important;
 }
 
 #wpbody .ap-stat-bg-red {
-    background: var(--ap-grad-red) !important;
+    background: var(--ap-grad-soft-red) !important;
     color: #7f1d1d !important;
 }
 
@@ -299,7 +377,7 @@
     justify-content: center !important;
     gap: 0.5rem !important;
     padding: 0.5rem 1rem !important;
-    border-radius: var(--ap-radius-sm) !important;
+    border-radius: 8px !important;
     font-size: 0.875rem !important;
     font-weight: 600 !important;
     cursor: pointer !important;
@@ -309,8 +387,9 @@
 }
 
 #wpbody .ap-btn-primary {
-    background: var(--ap-primary) !important;
-    color: var(--ap-primary-foreground) !important;
+    background: var(--ap-grad-primary) !important;
+    color: #ffffff !important;
+    border: none !important;
     box-shadow: var(--ap-shadow-purple) !important;
 }
 
@@ -328,6 +407,37 @@
 #wpbody .ap-btn-outline:hover {
     background: #f8fafc !important;
     border-color: #cbd5e1 !important;
+}
+
+#wpbody .btn-gradient {
+    background: linear-gradient(90deg, #3b82f6 0%, #9333ea 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+#wpbody .btn-gradient:hover {
+    background: linear-gradient(90deg, #2563eb 0%, #7e22ce 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hover-lift {
+    transition: all 0.3s ease !important;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: var(--ap-shadow-purple) !important;
+}
+
+.hover-scale {
+    transition: transform 0.3s ease !important;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05) !important;
 }
 
 /* Badges Restoration */
@@ -353,7 +463,29 @@
 
 #wpbody .ap-badge-warning {
     background: #fef3c7 !important;
-    color: #92400e !important;
+    color: #b45309 !important;
+}
+
+#wpbody .ap-badge-danger {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+#wpbody .ap-badge-amber {
+    background: #fffbeb !important;
+    color: #b45309 !important;
+    border: 1px solid #fde68a !important;
+}
+
+#wpbody .ap-badge-upcoming {
+    background: #e2e8f0 !important;
+    color: #64748b !important;
+}
+
+#wpbody .ap-badge-outline {
+    background: transparent !important;
+    border: 1px solid var(--ap-border) !important;
+    color: var(--ap-text-secondary) !important;
 }
 
 /* Table Restoration */
@@ -389,12 +521,12 @@
 }
 
 /* Hide WP Junk */
-#adminmenuwrap,
+/* #adminmenuwrap,
 #adminmenuback,
 #wpfooter,
 #wpadminbar {
     display: none !important;
-}
+} */
 
 #wpcontent {
     margin-left: 0 !important;
@@ -407,4 +539,87 @@
 
 #wpbody-content {
     padding-bottom: 0 !important;
+}
+
+/* Platform Icons */
+.ap-platform-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Row Hover Effects */
+#wpbody .ap-table tr:hover td {
+    background: #f8fafc !important;
+}
+
+#wpbody .ap-table td {
+    transition: background 0.2s ease !important;
+}
+
+/* Logo constraint */
+.ap-logo-svg {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 33px !important;
+}
+
+/* Profile Dropdown Styles */
+#wpbody .ap-profile-trigger:hover {
+    background: var(--ap-bg-overlay) !important;
+}
+
+#wpbody .ap-dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    padding: 0.625rem 0.75rem !important;
+    color: var(--ap-text-main) !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s !important;
+    cursor: pointer !important;
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+#wpbody .ap-dropdown-item:hover {
+    background: var(--ap-bg-overlay) !important;
+}
+
+#wpbody .ap-dropdown-item svg {
+    flex-shrink: 0 !important;
+}
+
+/* Theme Toggle Animations */
+#wpbody .ap-profile-dropdown {
+    animation: ap-dropdown-fade-in 0.2s ease-out !important;
+}
+
+@keyframes ap-dropdown-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth theme transitions */
+#wpbody .woo-autopublix-wrapper,
+#wpbody .ap-sidebar,
+#wpbody .ap-card,
+#wpbody .ap-main-content {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
 }

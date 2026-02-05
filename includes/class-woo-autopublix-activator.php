@@ -71,6 +71,10 @@ class Woo_Autopublix_Activator {
             KEY reference_index (reference_id, reference_type)
 		) $charset_collate;";
 		dbDelta( $sql_logs );
+
+		// 4. Tags Table
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-autopublix-tag-manager.php';
+		Woo_Autopublix_Tag_Manager::create_table();
 	}
 
 }

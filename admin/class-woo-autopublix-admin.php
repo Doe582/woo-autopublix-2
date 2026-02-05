@@ -18,6 +18,15 @@ class Woo_Autopublix_Admin {
 	public function enqueue_scripts() {
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/woo-autopublix-admin.js', array( 'jquery' ), $this->version, false );
         
+        // Enqueue theme switcher
+        wp_enqueue_script( $this->plugin_name . '-theme', plugin_dir_url( __FILE__ ) . 'js/theme-switcher.js', array( 'jquery' ), $this->version, false );
+        
+        // Enqueue tags functionality
+        wp_enqueue_script( $this->plugin_name . '-tags', plugin_dir_url( __FILE__ ) . 'js/tags.js', array( 'jquery' ), $this->version, false );
+        
+        // Enqueue dashboard functionality
+        wp_enqueue_script( $this->plugin_name . '-dashboard', plugin_dir_url( __FILE__ ) . 'js/dashboard.js', array( 'jquery' ), $this->version, false );
+        
         // Localize script for AJAX calls
         wp_localize_script( $this->plugin_name, 'wooAutopublix', array(
             'ajax_url' => admin_url( 'admin-ajax.php' ),
@@ -156,6 +165,27 @@ class Woo_Autopublix_Admin {
     }
 
     /**
+     * AJAX Handler: Update Automation Status
+     */
+    public function ajax_update_automation_status() {
+        if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
+        $status = isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : 'draft';
+        
+        $manager = new Woo_Autopublix_Automation_Manager();
+        $updated = $manager->update_automation( $id, array( 'status' => $status ) );
+
+        if ( $updated !== false ) {
+            wp_send_json_success( array( 'message' => 'Automation status updated' ) );
+        } else {
+            wp_send_json_error( array( 'message' => 'Failed to update status' ) );
+        }
+    }
+
+    /**
      * AJAX Handler: Update Profile
      */
     public function ajax_update_profile() {
@@ -191,5 +221,128 @@ class Woo_Autopublix_Admin {
         } else {
             wp_send_json_error( array( 'message' => 'Failed to update business info' ) );
         }
+    }
+
+    /**
+     * AJAX Handler: Update Timezone
+     */
+    public function ajax_update_timezone() {
+        if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $user_id = get_current_user_id();
+        $manager = new Woo_Autopublix_Settings_Manager();
+        $updated = $manager->update_timezone( $user_id, $_POST );
+
+        if ( $updated ) {
+            wp_send_json_success( array( 'message' => 'Timezone updated successfully' ) );
+        } else {
+            wp_send_json_error( array( 'message' => 'Failed to update timezone' ) );
+        }
+    }
+
+    /**
+     * AJAX Handler: Get Tags
+     */
+    public function ajax_get_tags() {
+        if ( ! isset( $_GET['nonce'] ) || ! wp_verify_nonce( $_GET['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $manager = new Woo_Autopublix_Tag_Manager();
+        $search = isset($_GET['search']) ? sanitize_text_field($_GET['search']) : '';
+        
+        $tags = $manager->get_tags(array('search' => $search));
+        $total = $manager->get_count($search);
+
+        wp_send_json_success( array(
+            'tags' => $tags,
+            'total' => $total
+        ) );
+    }
+
+    /**
+     * AJAX Handler: Create Tag
+     */
+    public function ajax_create_tag() {
+        if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $manager = new Woo_Autopublix_Tag_Manager();
+        $result = $manager->create_tag($_POST);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+        } else {
+            wp_send_json_success( array(
+                'message' => 'Tag created successfully',
+                'tag' => $result
+            ) );
+        }
+    }
+
+    /**
+     * AJAX Handler: Update Tag
+     */
+    public function ajax_update_tag() {
+        if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $tag_id = isset($_POST['id']) ? intval($_POST['id']) : 0;
+        if (!$tag_id) {
+            wp_send_json_error( array( 'message' => 'Invalid tag ID' ) );
+        }
+
+        $manager = new Woo_Autopublix_Tag_Manager();
+        $result = $manager->update_tag($tag_id, $_POST);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+        } else {
+            wp_send_json_success( array(
+                'message' => 'Tag updated successfully',
+                'tag' => $result
+            ) );
+        }
+    }
+
+    /**
+     * AJAX Handler: Delete Tag
+     */
+    public function ajax_delete_tag() {
+        if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $tag_id = isset($_POST['id']) ? intval($_POST['id']) : 0;
+        if (!$tag_id) {
+            wp_send_json_error( array( 'message' => 'Invalid tag ID' ) );
+        }
+
+        $manager = new Woo_Autopublix_Tag_Manager();
+        $result = $manager->delete_tag($tag_id);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+        } else {
+            wp_send_json_success( array( 'message' => 'Tag deleted successfully' ) );
+        }
+    }
+
+    /**
+     * AJAX Handler: Get Dashboard Stats
+     */
+    public function ajax_get_dashboard_stats() {
+        if ( ! isset( $_GET['nonce'] ) || ! wp_verify_nonce( $_GET['nonce'], 'woo-autopublix-nonce' ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+        }
+
+        $analytics = new Woo_Autopublix_Analytics_Manager();
+        $stats = $analytics->get_dashboard_stats();
+
+        wp_send_json_success( $stats );
     }
 }
